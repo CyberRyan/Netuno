@@ -70,8 +70,17 @@ public class ConnectionManager {
             source.setUser( username );
             source.setPassword( password );
 
+            // SSL configuration
+            source.setSslMode( "VERIFY_IDENTITY" );
+
+            // Connection timeouts (milliseconds)
+            source.setConnectTimeout( 10000 );
+            source.setSocketTimeout( 30000 );
+
             CONN = source.getConnection();
-            if ( CONN.isValid( 1000 ) == false ) {
+
+            // Validate connection (seconds)
+            if ( CONN.isValid( 5 ) == false ) {
                 throw new SQLException( "Could not establish a connection: connection is invalid" );
             }
         } catch ( SQLException e ) {
@@ -81,17 +90,15 @@ public class ConnectionManager {
         CyberLogUtils.logInfo( "[SQL Init] Connection for SQL successfully established" );
 
         CyberLogUtils.logInfo( "[SQL Init] Creating tables for SQL..." );
-        try {
-            Statement stmt = CONN.createStatement();
+        try ( Statement stmt = CONN.createStatement() ) {
             for ( SQLTables table : SQLTables.values() ) {
                 stmt.execute( table.getSql() );
             }
-            stmt.close();
         } catch ( SQLException e ) {
             CyberLogUtils.logError( "[SQL Init] SQL exception when creating tables. See error below for details" );
             throw new RuntimeException( e );
         }
-        CyberLogUtils.logInfo( "[SQL Init] Successfully created all tables for SQLite" );
+        CyberLogUtils.logInfo( "[SQL Init] Successfully created all tables for MySQL" );
 
         CyberLogUtils.logInfo( "[SQL Init] SQL initialization complete" );
     }
