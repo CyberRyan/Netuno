@@ -258,7 +258,7 @@ public class PreLoginListener implements Listener {
             if ( name == null ) { CyberLogUtils.logError( "handlePunishedAltNotification :: name is null" ); } // ! debug
             if ( NOTIF_MSG == null ) { CyberLogUtils.logError( "handlePunishedAltNotification :: NOTIF_MSG is null" ); } // ! debug
             TextComponent message = TextComponentUtils.toTextComponent( NOTIF_MSG.replace( "[TARGET]", target.getName() ) );
-            message = message.clickEvent( ClickEvent.clickEvent( ClickEvent.Action.RUN_COMMAND, "/ipinfo " + target.getName() ) );
+            message = message.clickEvent( ClickEvent.runCommand( "/ipinfo " + target.getName() ) );
             TextComponent hoverMsg = TextComponentUtils.toTextComponent(
                     new SettingsVariableFactory( Settings.IPINFO_NOTIF_HOVER_MESSAGE )
                             .target( target.getName() )

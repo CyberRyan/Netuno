@@ -18,10 +18,9 @@
     <name>main</name>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <build>
@@ -29,27 +28,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.14.1</version>
                 <configuration>
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
+                    <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.1</version>
-                <!-- bStats -->
-                <configuration>
-                    <relocations>
-                        <relocation>
-                            <pattern>org.bstats</pattern>
-                            <shadedPattern>com.github.cyberryan1.netuno</shadedPattern> <!-- May want to change this to com.github.cyberryan1.netuno.bstats? -->
-                        </relocation>
-                    </relocations>
-                </configuration>
-                <!-- End of bStats -->
+                <version>3.6.2</version>
                 <executions>
                     <execution>
                         <id>shade-plugin</id>
@@ -59,38 +47,23 @@
                         </goals>
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
-                            <relocations>
-                                <relocation>
-                                    <pattern>com.github.cyberryan1.CyberCore.spigot</pattern>
-                                    <shadedPattern>com.github.cyberryan1.netuno.cybercore</shadedPattern>
-                                </relocation>
-                            </relocations>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
-                <executions>
-                    <execution>
-                        <id>shade-plugin</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                        <configuration>
-                            <createDependencyReducedPom>false</createDependencyReducedPom>
+
                             <relocations>
                                 <relocation>
                                     <pattern>org.bstats</pattern>
                                     <shadedPattern>com.github.cyberryan1.netuno.libs.bstats</shadedPattern>
                                 </relocation>
+
                                 <relocation>
                                     <pattern>io.netty</pattern>
                                     <shadedPattern>com.github.cyberryan1.netuno.libs.netty</shadedPattern>
                                 </relocation>
+
+                                <relocation>
+                                    <pattern>com.github.cyberryan1.CyberCore.spigot</pattern>
+                                    <shadedPattern>com.github.cyberryan1.netuno.libs.cybercore</shadedPattern>
+                                </relocation>
+
                                 <relocation>
                                     <pattern>com.github.cyberryan1.cybercore</pattern>
                                     <shadedPattern>com.github.cyberryan1.netuno.libs.cybercore</shadedPattern>
@@ -100,47 +73,14 @@
                     </execution>
                 </executions>
             </plugin>
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-shade-plugin</artifactId>-->
-<!--                <version>3.5.1</version>-->
-
-<!--                <executions>-->
-<!--                    <execution>-->
-<!--                        <phase>package</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>shade</goal>-->
-<!--                        </goals>-->
-
-<!--                        <configuration>-->
-<!--                            <createDependencyReducedPom>false</createDependencyReducedPom>-->
-
-<!--                            &lt;!&ndash; Force-include NetunoApi &ndash;&gt;-->
-<!--                            <artifactSet>-->
-<!--                                <includes>-->
-<!--                                    <include>com.github.cyberryan1.netuno.api:NetunoApi</include>-->
-<!--                                    <include>com.github.cyberryan1.CyberCore.spigot:CyberCore-spigot</include>-->
-<!--                                </includes>-->
-<!--                            </artifactSet>-->
-
-<!--                            &lt;!&ndash; Relocate only bStats &ndash;&gt;-->
-<!--                            <relocations>-->
-<!--                                <relocation>-->
-<!--                                    <pattern>org.bstats</pattern>-->
-<!--                                    <shadedPattern>com.github.cyberryan1.netuno.bstats</shadedPattern>-->
-<!--                                </relocation>-->
-<!--                            </relocations>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
-<!--                </executions>-->
-<!--            </plugin>-->
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>2.3.1</version>
+                <version>3.5.0</version>
             </plugin>
         </plugins>
+
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -176,7 +116,7 @@
         <dependency>
             <groupId>com.github.cyberryan1.CyberCore.spigot</groupId>
             <artifactId>CyberCore-spigot</artifactId>
-            <version>2.0.0.40</version>
+            <version>2.0.0.42</version>
         </dependency>
         <dependency>
             <groupId>mysql</groupId>
