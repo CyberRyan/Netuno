@@ -6,8 +6,7 @@ import ch.njol.util.Kleenean;
 import com.github.cyberryan1.netuno.skript.elements.expressions.types.StringExpression;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.event.Event;
-
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class ExprBanLength extends StringExpression {
 
